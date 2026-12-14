@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#EAF2FC" />
+    <title>Bạn Đồng Hành — Lắng nghe chuyện bạo lực học đường</title>
+    <meta
+      name="description"
+      content="Bạn Đồng Hành là trợ lý AI lắng nghe, gợi ý bước an toàn cho học sinh khi gặp bạo lực học đường. Không cần đăng nhập. Luôn có 111, 113, 115."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#composerInput">Bỏ qua đến ô nhập</a>
+
+    <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-mark" viewBox="0 0 40 40">
+        <rect x="1" y="1" width="38" height="38" rx="12" fill="#2F6FDB" />
+        <path
+          d="M12 10h16a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-8l-7 5v-5h-1a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5Z"
+          fill="#FFFFFF"
+        />
+        <path
+          d="M20 22.4c-2.4-1.8-4.2-3.2-4.2-5.1 0-1.3.9-2.2 2.1-2.2.8 0 1.6.4 2.1 1 .5-.6 1.3-1 2.1-1 1.2 0 2.1.9 2.1 2.2 0 1.9-1.8 3.3-4.2 5.1Z"
+          fill="#2F6FDB"
+        />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M10 11v6M14 11v6M9 7l1-3h4l1 3M6 7l1 13h10l1-13" />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <circle cx="6" cy="12" r="2" />
+        <circle cx="18" cy="6" r="2" />
+        <circle cx="18" cy="12" r="2" />
+        <circle cx="18" cy="18" r="2" />
+        <path d="M8 12h4.5c1.5 0 2-6 3.5-6M12.5 12h3.5M12.5 12c1.5 0 2 6 3.5 6" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6M12 7.5v.2" />
+      </symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24">
+        <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path
+          d="M7 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 5 5.2 2 2 0 0 1 7 3Z"
+        />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="10" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z" />
+        <path d="M9 12l2 2 4-4" />
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24">
+        <path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" />
+      </symbol>
+      <symbol id="i-retry" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 1 0-2 5.3M20 5v6h-6" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 4v11M8 11l4 4 4-4M5 20h14" />
+      </symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24">
+        <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" />
+      </symbol>
+      <symbol id="i-warning" viewBox="0 0 24 24">
+        <path d="M12 4 21 20H3L12 4Z" />
+        <path d="M12 10v4M12 17v.2" />
+      </symbol>
+    </svg>
+
+    <noscript>
+      <div class="noscript-banner">
+        Bạn cần bật JavaScript để trò chuyện. Nếu đang gặp nguy hiểm, hãy gọi
+        <a href="tel:111">111</a>, <a href="tel:113">113</a> hoặc
+        <a href="tel:115">115</a>.
+      </div>
+    </noscript>
+
+    <div class="app-frame">
+      <aside class="sidebar" id="sidebar" aria-label="Lịch sử trò chuyện">
+        <div class="sidebar-head">
+          <a class="brand" href="/" aria-label="Bạn Đồng Hành — về trang chủ">
+            <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"></use></svg>
+            <span class="brand-copy">
+              <span class="brand-name">Bạn Đồng Hành</span>
+              <span class="brand-tagline">Một chỗ để nói ra.</span>
+            </span>
+          </a>
+          <button
+            class="icon-button sidebar-close"
+            id="sidebarClose"
+            type="button"
+            aria-label="Đóng lịch sử trò chuyện"
+            title="Đóng"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+
+        <button class="new-chat" id="newChatButton" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          <span>Cuộc trò chuyện mới</span>
+        </button>
+
+        <div class="sidebar-heading-row">
+          <h2 class="sidebar-heading">Lịch sử trò chuyện</h2>
+          <span class="history-count" id="historyCount" aria-hidden="true"></span>
+        </div>
+
+        <div class="history-scroll">
+          <div class="history-list" id="historyList"></div>
+          <p class="history-empty" id="historyEmpty">
+            Chưa có cuộc trò chuyện nào. Khi bạn bắt đầu nói, lịch sử sẽ nằm ở đây.
+          </p>
+        </div>
+
+        <div class="sidebar-tools">
+          <button class="sidebar-tool" type="button" data-open-mindmap>
+            <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
+            Mind map
+          </button>
+          <button class="sidebar-tool" type="button" data-open-info>
+            <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+            Giới thiệu và lưu ý
+          </button>
+          <a
+            class="sidebar-tool sidebar-quick-exit"
+            href="https://www.google.com/search?q=thoi+tiet+hom+nay"
+            data-quick-exit
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-exit"></use></svg>
+            Thoát nhanh
+          </a>
+        </div>
+
+        <div class="sidebar-foot">
+          <p class="privacy-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+            <span>Lưu trên thiết bị này. Không cần đăng nhập, không hỏi tên thật.</span>
+          </p>
+          <button class="clear-all" id="clearAllButton" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+            Xóa tất cả lịch sử
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true"></div>
+
+      <main class="workspace" id="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="icon-button menu-button"
+              id="menuButton"
+              type="button"
+              aria-label="Mở lịch sử trò chuyện"
+              aria-controls="sidebar"
+              aria-expanded="false"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+            </button>
+            <a class="brand brand--mobile" href="/" aria-label="Bạn Đồng Hành — về trang chủ">
+              <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"></use></svg>
+              <span class="brand-name">Bạn Đồng Hành</span>
+            </a>
+            <div class="topbar-title">
+              <h1 id="conversationTitle">Bắt đầu khi bạn sẵn sàng</h1>
+              <p>
+                <svg class="icon icon--tiny" aria-hidden="true"><use href="#i-shield"></use></svg>
+                Trò chuyện được lưu trên thiết bị này
+              </p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button class="text-button top-action" type="button" data-open-mindmap>
+              <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
+              Mind map
+            </button>
+            <button class="text-button top-action" type="button" data-open-info>
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              Giới thiệu
+            </button>
+            <a
+              class="quick-exit"
+              href="https://www.google.com/search?q=thoi+tiet+hom+nay"
+              data-quick-exit
+              aria-label="Thoát nhanh sang một trang trung tính"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-exit"></use></svg>
+              Thoát nhanh
+            </a>
+          </div>
+        </header>
+
+        <section class="safety" id="safetyStrip" aria-labelledby="safetyTitle">
+          <div class="safety-lead">
+            <span class="safety-icon" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+            </span>
+            <p id="safetyTitle">
+              <strong>Bạn đang không an toàn?</strong> Gọi ngay, không cần giải thích nhiều.
+            </p>
+          </div>
+          <div class="safety-numbers">
+            <a
+              class="safety-call"
+              href="tel:111"
+              aria-label="Gọi 111 — Tổng đài quốc gia bảo vệ trẻ em, miễn phí, hoạt động 24/7"
+              title="Tổng đài quốc gia bảo vệ trẻ em, miễn phí, hoạt động 24/7"
+            >
+              <span class="safety-num">111</span>
+              <span class="safety-label">Bảo vệ trẻ em</span>
+            </a>
+            <a
+              class="safety-call"
+              href="tel:113"
+              aria-label="Gọi 113 — Công an khi bạn đang bị đe dọa hoặc có nguy hiểm trực tiếp"
+              title="Công an, khi đang bị đe dọa hoặc có nguy hiểm trực tiếp"
+            >
+              <span class="safety-num">113</span>
+              <span class="safety-label">Công an</span>
+            </a>
+            <a
+              class="safety-call"
+              href="tel:115"
+              aria-label="Gọi 115 — Cấp cứu khi có người bị thương"
+              title="Cấp cứu, khi có người bị thương"
+            >
+              <span class="safety-num">115</span>
+              <span class="safety-label">Cấp cứu</span>
+            </a>
+          </div>
+          <p class="safety-line">
+            111 miễn phí, hoạt động 24/7. Hãy nói với người lớn mà bạn tin tưởng: bố mẹ, thầy cô
+            chủ nhiệm, cán bộ tâm lý học đường.
+          </p>
+        </section>
+
+        <section class="chat-stage" aria-label="Khu vực trò chuyện">
+          <div class="thread" id="thread">
+            <div class="thread-inner">
+              <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">
+                <div class="welcome-grid">
+                  <div class="welcome-copy">
+                    <p class="welcome-note">
+                      <svg class="icon icon--tiny" aria-hidden="true"><use href="#i-lock"></use></svg>
+                      Lưu trên thiết bị của bạn. Không cần tài khoản.
+                    </p>
+                    <h2 id="welcomeTitle">Mình ở đây để nghe bạn.</h2>
+                    <p class="welcome-lead">
+                      Kể chuyện gì đang xảy ra cũng được. Bạn không cần nói hết ngay, và không có
+                      gì là lỗi của bạn.
+                    </p>
+                  </div>
+                  <div class="welcome-art" aria-hidden="true">
+                    <svg viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <clipPath id="windowSky">
+                          <rect x="74" y="48" width="212" height="152" rx="16" />
+                        </clipPath>
+                        <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#D7EBFF" />
+                          <stop offset="1" stop-color="#F5FAFF" />
+                        </linearGradient>
+                      </defs>
+                      <ellipse cx="180" cy="242" rx="118" ry="16" fill="#E8F2FE" />
+                      <rect
+                        x="46"
+                        y="26"
+                        width="268"
+                        height="202"
+                        rx="30"
+                        fill="#FFFFFF"
+                        stroke="#C8DDF6"
+                        stroke-width="2"
+                      />
+                      <g clip-path="url(#windowSky)">
+                        <rect x="74" y="48" width="212" height="152" fill="url(#skyWash)" />
+                        <circle cx="234" cy="88" r="34" fill="#FFE3AC" opacity=".28" />
+                        <circle cx="234" cy="88" r="23" fill="#FFE3AC" />
+                        <g fill="#FFFFFF" opacity=".95">
+                          <ellipse cx="127" cy="102" rx="30" ry="11" />
+                          <ellipse cx="151" cy="95" rx="19" ry="10" />
+                          <ellipse cx="105" cy="96" rx="16" ry="9" />
+                        </g>
+                        <g fill="#FFFFFF" opacity=".8">
+                          <ellipse cx="174" cy="164" rx="32" ry="10" />
+                          <ellipse cx="199" cy="158" rx="17" ry="9" />
+                        </g>
+                        <path d="M194 124l15-7-5 13-4-4-6-2Z" fill="#6FA6FF" />
+                        <path d="M194 124l-1 12 6-8" fill="#A8CAFF" />
+                        <path
+                          d="M74 200c34-19 57-18 91-6 24 8 48 4 70-4 20-8 36-6 51 2v18H74v-10Z"
+                          fill="#CBE2FC"
+                        />
+                        <path
+                          d="M74 204c27-12 48-11 74-3 27 8 60 1 90-8 22-7 37-5 48 2v15H74v-6Z"
+                          fill="#B8D7FA"
+                        />
+                      </g>
+                      <g fill="#FFFFFF">
+                        <rect x="176" y="48" width="8" height="152" />
+                        <rect x="74" y="120" width="212" height="8" />
+                      </g>
+                      <rect
+                        x="74"
+                        y="48"
+                        width="212"
+                        height="152"
+                        rx="16"
+                        fill="none"
+                        stroke="#D1E4FA"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="38"
+                        y="214"
+                        width="284"
+                        height="16"
+                        rx="8"
+                        fill="#F5FAFF"
+                        stroke="#C8DDF6"
+                        stroke-width="2"
+                      />
+                      <g transform="translate(255 198)">
+                        <path
+                          d="M14 0h40c8 0 14 6 14 14v12c0 8-6 14-14 14H34l-12 10 2-10H14C6 40 0 34 0 26V14C0 6 6 0 14 0Z"
+                          fill="#2F6FDB"
+                        />
+                        <circle cx="22" cy="20" r="3" fill="#FFFFFF" />
+                        <circle cx="34" cy="20" r="3" fill="#FFFFFF" />
+                        <circle cx="46" cy="20" r="3" fill="#FFFFFF" />
+                      </g>
+                      <path d="M58 26l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" fill="#B4D2FA" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="starters">
+                  <div class="starters-head">
+                    <h3>Bạn muốn bắt đầu từ đâu?</h3>
+                    <p>Chọn một điều gần với bạn nhất. Mình sẽ đi cùng bạn từng bước.</p>
+                  </div>
+                  <div class="starter-grid" id="starterGrid"></div>
+                  <p class="starters-note">
+                    Không thấy điều giống mình? Bạn có thể tự kể ở ô bên dưới, bằng bất kỳ cách nào
+                    bạn muốn.
+                  </p>
+                </div>
+              </section>
+
+              <div
+                class="messages"
+                id="messages"
+                role="log"
+                aria-label="Cuộc trò chuyện"
+                aria-live="off"
+              ></div>
+
+              <div class="typing" id="typingIndicator" hidden>
+                <span class="message-avatar" aria-hidden="true">
+                  <svg><use href="#i-mark"></use></svg>
+                </span>
+                <div class="typing-bubble" role="status">
+                  <span class="typing-dots" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </span>
+                  <span class="typing-text">Mình đang lắng nghe...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <form class="composer" id="composerForm" autocomplete="off">
+              <label class="sr-only" for="composerInput">Nhập điều bạn muốn chia sẻ</label>
+              <textarea
+                id="composerInput"
+                name="message"
+                rows="1"
+                maxlength="1500"
+                placeholder="Kể mình nghe chuyện đang xảy ra..."
+                aria-describedby="composerHint"
+              ></textarea>
+              <button class="send-button" id="sendButton" type="submit" aria-label="Gửi tin nhắn" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+              </button>
+            </form>
+            <div class="composer-meta">
+              <p id="composerHint">
+                <svg class="icon icon--tiny" aria-hidden="true"><use href="#i-lock"></use></svg>
+                Đừng gửi tên thật, số điện thoại, địa chỉ hoặc mật khẩu nhé.
+              </p>
+              <span class="keyhint" aria-hidden="true">Enter để gửi</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Thông báo lần đầu mở web -->
+    <dialog class="modal intro-modal" id="introDialog" aria-labelledby="introTitle">
+      <div class="modal-head">
+        <svg class="modal-mark" aria-hidden="true"><use href="#i-mark"></use></svg>
+        <button
+          class="icon-button modal-close"
+          type="button"
+          data-close-dialog
+          aria-label="Đóng thông báo"
+          title="Đóng"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h2 id="introTitle">Trước khi mình bắt đầu</h2>
+        <p class="modal-lead">
+          Mình là Bạn Đồng Hành — một trợ lý AI để lắng nghe và gợi ý bước tiếp theo khi bạn gặp
+          bạo lực học đường.
+        </p>
+        <p>
+          Mình không thay thế thầy cô, gia đình, cán bộ tâm lý học đường hay cơ quan hỗ trợ. Mình
+          cũng có thể trả lời chưa đúng, nên đừng dựa vào mình thay cho người lớn.
+        </p>
+        <ul class="notice-list">
+          <li>Trò chuyện được lưu trên thiết bị này. Dùng máy chung thì nên xóa lịch sử sau khi dùng.</li>
+          <li>Mình không hỏi tên thật, trường, lớp, số điện thoại hay địa chỉ. Bạn cũng đừng gửi những thông tin đó.</li>
+          <li>Mình không lưu lịch sử trò chuyện trên máy chủ và không ghi nội dung tin nhắn vào log.</li>
+        </ul>
+        <div class="inline-safety">
+          <p class="inline-safety__title">Nếu bạn đang gặp nguy hiểm, đừng chờ trả lời.</p>
+          <p>
+            Gọi <a href="tel:111">111</a> (bảo vệ trẻ em), <a href="tel:113">113</a> (công an) hoặc
+            <a href="tel:115">115</a> (cấp cứu). Hãy nói với một người lớn mà bạn tin.
+          </p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="button button--primary" id="introAccept" type="button" autofocus>
+          Mình hiểu rồi
+        </button>
+      </div>
+    </dialog>
+
+    <!-- Giới thiệu và lưu ý -->
+    <dialog class="modal info-modal" id="infoDialog" aria-labelledby="infoTitle">
+      <div class="modal-head">
+        <span class="modal-mark-simple" aria-hidden="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        </span>
+        <button
+          class="icon-button modal-close"
+          type="button"
+          data-close-dialog
+          aria-label="Đóng phần giới thiệu"
+          title="Đóng"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h2 id="infoTitle">Giới thiệu và lưu ý</h2>
+        <p class="modal-lead">Một chỗ để nói ra, trước khi bạn tìm được người giúp đỡ.</p>
+
+        <h3>Mình có thể giúp gì?</h3>
+        <p>
+          Mình lắng nghe, giải thích ngắn gọn về bạo lực học đường, gợi ý các bước an toàn và cách
+          mở lời với người lớn. Mình cũng có thể vẽ sơ đồ tư duy để bạn dễ nhớ hơn.
+        </p>
+
+        <h3>Mình không thể làm gì?</h3>
+        <ul class="plain-list">
+          <li>Không thay thế thầy cô, gia đình, cán bộ tâm lý học đường, bác sĩ hay luật sư.</li>
+          <li>Không chẩn đoán bệnh, không kê đơn, không khẳng định chắc chắn về luật hay hình thức kỷ luật.</li>
+          <li>Không phải đường dây khẩn cấp và không theo dõi bạn liên tục.</li>
+          <li>Không hứa giữ bí mật tuyệt đối: khi an toàn bị đe dọa, cần người lớn hoặc cơ quan chức năng giúp.</li>
+        </ul>
+
+        <h3>Quyền riêng tư</h3>
+        <p>
+          Bạn không cần đăng nhập. Mình không hỏi tên thật, trường, lớp, địa chỉ hay số điện thoại.
+          Lịch sử trò chuyện được lưu trong trình duyệt trên thiết bị này. Bạn có thể xóa từng cuộc
+          hoặc xóa tất cả; nếu dùng máy chung, hãy xóa sau khi dùng.
+        </p>
+        <p>
+          Để tạo câu trả lời, tin nhắn được gửi tới nhà cung cấp AI (DeepSeek). Bạn Đồng Hành không
+          lưu nội dung trò chuyện trên máy chủ và không ghi nội dung tin nhắn vào log.
+        </p>
+
+        <h3>Nếu cần giúp ngay</h3>
+        <div class="inline-safety">
+          <p class="inline-safety__title">Hãy gọi hoặc tìm người lớn ngay, đừng ở một mình.</p>
+          <p class="inline-safety__numbers">
+            <a href="tel:111">111 — Bảo vệ trẻ em</a>
+            <a href="tel:113">113 — Công an</a>
+            <a href="tel:115">115 — Cấp cứu</a>
+          </p>
+          <p>
+            Hãy nói với người lớn mà bạn tin tưởng: bố mẹ, thầy cô chủ nhiệm, cán bộ tâm lý học
+            đường.
+          </p>
+        </div>
+      </div>
+      <div class="modal-actions modal-actions--between">
+        <button class="button button--danger-quiet" id="infoDeleteButton" type="button">
+          Xóa tất cả lịch sử
+        </button>
+        <button class="button button--quiet" type="button" data-close-dialog>Đóng</button>
+      </div>
+    </dialog>
+
+    <!-- Chọn chủ đề mind map -->
+    <dialog class="modal picker-modal" id="mindmapPickerDialog" aria-labelledby="pickerTitle">
+      <div class="modal-head">
+        <span class="modal-mark-simple" aria-hidden="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
+        </span>
+        <button
+          class="icon-button modal-close"
+          type="button"
+          data-close-dialog
+          aria-label="Đóng phần chọn sơ đồ"
+          title="Đóng"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h2 id="pickerTitle">Sơ đồ tư duy</h2>
+        <p class="modal-lead">Chọn một chủ đề, mình sẽ vẽ sơ đồ để bạn dễ nhớ hơn.</p>
+        <div class="map-topics">
+          <button
+            class="map-topic"
+            type="button"
+            data-map-topic
+            data-map-prompt="Vẽ cho mình mind map về các dạng bạo lực học đường."
+          >
+            <span class="map-topic-icon map-topic-icon--blue" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
+            </span>
+            <span class="map-topic-copy">
+              <strong>Các dạng bạo lực học đường</strong>
+              <small>Nhìn một lần để dễ nhớ hơn.</small>
+            </span>
+          </button>
+          <button
+            class="map-topic"
+            type="button"
+            data-map-topic
+            data-map-prompt="Vẽ cho mình mind map khi bị bắt nạt: 5 việc nên làm."
+          >
+            <span class="map-topic-icon map-topic-icon--teal" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
+            </span>
+            <span class="map-topic-copy">
+              <strong>Khi bị bắt nạt: 5 việc nên làm</strong>
+              <small>Một lối đi ngắn, dễ nhớ khi bạn đang rối.</small>
+            </span>
+          </button>
+          <button
+            class="map-topic"
+            type="button"
+            data-map-topic
+            data-map-prompt="Vẽ cho mình mind map về những người có thể giúp mình."
+          >
+            <span class="map-topic-icon map-topic-icon--violet" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
+            </span>
+            <span class="map-topic-copy">
+              <strong>Ai có thể giúp mình?</strong>
+              <small>Bạn không cần tự xoay xở một mình.</small>
+            </span>
+          </button>
+        </div>
+        <p class="modal-note">
+          Sơ đồ chỉ để dễ nhớ, không thay thế hướng dẫn của người lớn. Nếu đang nguy hiểm, hãy gọi
+          <a href="tel:111">111</a> hoặc <a href="tel:113">113</a> ngay.
+        </p>
+      </div>
+    </dialog>
+
+    <!-- Xem mind map -->
+    <dialog class="modal map-dialog" id="mindmapDialog" aria-labelledby="mindmapTitle">
+      <div class="map-dialog-head">
+        <div class="map-dialog-title">
+          <span class="map-dialog-label">Sơ đồ tư duy</span>
+          <h2 id="mindmapTitle">Sơ đồ</h2>
+        </div>
+        <button
+          class="icon-button"
+          type="button"
+          data-close-dialog
+          aria-label="Đóng sơ đồ tư duy"
+          title="Đóng"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div
+        class="map-viewport"
+        id="mapViewport"
+        role="group"
+        aria-label="Khu vực xem sơ đồ tư duy. Dùng các nút bên dưới để phóng to, thu nhỏ hoặc tải ảnh."
+      >
+        <div id="mapCanvas"></div>
+      </div>
+      <div class="map-toolbar" role="toolbar" aria-label="Điều khiển sơ đồ tư duy">
+        <button class="tool-button" id="mapZoomOut" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg>
+          Thu nhỏ
+        </button>
+        <button class="tool-button" id="mapFit" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-fit"></use></svg>
+          Vừa khung
+        </button>
+        <button class="tool-button" id="mapZoomIn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          Phóng to
+        </button>
+        <button class="tool-button tool-button--primary" id="mapDownload" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          Tải ảnh
+        </button>
+      </div>
+      <p class="map-status" id="mapStatus" role="status"></p>
+      <div class="sr-only" id="mapTextSummary"></div>
+    </dialog>
+
+    <!-- Hộp xác nhận -->
+    <dialog class="modal confirm-modal" id="confirmDialog" aria-labelledby="confirmTitle">
+      <div class="modal-body">
+        <h2 id="confirmTitle">Xóa cuộc trò chuyện?</h2>
+        <p id="confirmMessage"></p>
+      </div>
+      <div class="modal-actions">
+        <button class="button button--quiet" id="confirmCancel" type="button">Giữ lại</button>
+        <button class="button button--danger" id="confirmOk" type="button">Xóa</button>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+# Biến môi trường và khoá bí mật — tuyệt đối không commit
+.env
+.env.*
+!.env.example
+
+# Vercel local
+.vercel
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / công cụ kiểm thử
+node_modules/
+playwright-report/
+test-results/
+
+# Hệ điều hành / trình soạn thảo
+.DS_Store
+Thumbs.db
+*.log
+
+.env
+node_modules/
