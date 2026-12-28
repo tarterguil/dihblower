@@ -6,6 +6,7 @@
  */
 
 import { storage, createId } from "./storage.js";
+import { firebase } from "./firebase.js";
 import {
   MAX_MESSAGE_CHARS,
   requestReply,
@@ -107,6 +108,28 @@ const dom = {
   confirmMessage: document.getElementById("confirmMessage"),
   confirmOk: document.getElementById("confirmOk"),
   confirmCancel: document.getElementById("confirmCancel"),
+  authDialog: document.getElementById("authDialog"),
+  authModeLogin: document.getElementById("authModeLogin"),
+  authModeRegister: document.getElementById("authModeRegister"),
+  authGoogleButton: document.getElementById("authGoogleButton"),
+  authEmailForm: document.getElementById("authEmailForm"),
+  authEmail: document.getElementById("authEmail"),
+  authPassword: document.getElementById("authPassword"),
+  authLoginButton: document.getElementById("authLoginButton"),
+  authError: document.getElementById("authError"),
+  authRegisterForm: document.getElementById("authRegisterForm"),
+  authRegEmail: document.getElementById("authRegEmail"),
+  authRegPassword: document.getElementById("authRegPassword"),
+  authRegisterButton: document.getElementById("authRegisterButton"),
+  authRegError: document.getElementById("authRegError"),
+  authSwitchRegister: document.getElementById("authSwitchRegister"),
+  authSwitchLogin: document.getElementById("authSwitchLogin"),
+  sidebarAuthButton: document.getElementById("sidebarAuthButton"),
+  sidebarAuthButton2: document.getElementById("sidebarAuthButton2"),
+  sidebarAuthLabel: document.getElementById("sidebarAuthLabel"),
+  sidebarAuthLabel2: document.getElementById("sidebarAuthLabel2"),
+  authButtonTop: document.getElementById("authButtonTop"),
+  authLabelTop: document.getElementById("authLabelTop"),
 };
 
 const desktopQuery = window.matchMedia("(min-width: 1040px)");
@@ -121,6 +144,8 @@ let toastTimer = null;
 let toastHideTimer = null;
 let announceTimer = null;
 let composing = false;
+let authUser = null;
+let firebaseSyncEnabled = false;
 
 const mindmapViewer = new MindmapViewer(document.getElementById("mindmapDialog"));
 
@@ -398,6 +423,94 @@ function renderHistory() {
 }
 
 /* ==========================================================================
+   Firebase Auth
+   ========================================================================== */
+
+function updateAuthUI() {
+  const loggedIn = Boolean(authUser);
+  const label = loggedIn
+    ? (authUser.displayName || authUser.email || "Đã đăng nhập")
+    : "Đăng nhập";
+  dom.sidebarAuthLabel.textContent = label;
+  dom.sidebarAuthLabel2.textContent = label;
+  dom.authLabelTop.textContent = label;
+}
+
+function hideAuthError(el) { el.hidden = true; el.textContent = ""; }
+
+function showAuthError(el, msg) { el.textContent = msg; el.hidden = false; }
+
+function authErrorMessage(error) {
+  const code = error?.code || "";
+  const map = {
+    "auth/user-not-found": "Email này chưa được đăng ký.",
+    "auth/wrong-password": "Sai mật khẩu. Thử lại nhé.",
+    "auth/invalid-credential": "Email hoặc mật khẩu không đúng.",
+    "auth/email-already-in-use": "Email này đã được dùng rồi. Bạn thử đăng nhập nhé.",
+    "auth/weak-password": "Mật khẩu phải có ít nhất 6 ký tự.",
+    "auth/too-many-requests": "Thử lại sau một lúc nhé.",
+    "auth/invalid-email": "Email không hợp lệ.",
+    "auth/popup-closed-by-user": "",
+    "auth/cancelled-popup-request": "",
+  };
+  return map[code] || "Có lỗi xảy ra. Bạn thử lại nhé.";
+}
+
+async function handleSignIn(user) {
+  authUser = user;
+  updateAuthUI();
+  dom.authDialog.close();
+  if (!user) return;
+
+  try {
+    const remote = await firebase.loadConversationsFromFirestore();
+    if (remote.length > 0) {
+      for (const rc of remote) {
+        const local = appState.conversations.find((c) => c.id === rc.id);
+        if (!local) {
+          appState.conversations.push(rc);
+        } else if (rc.updatedAt > local.updatedAt) {
+          Object.assign(local, rc);
+        }
+      }
+      appState.conversations.sort((a, b) => b.updatedAt - a.updatedAt);
+      persist();
+      renderHistory();
+      renderActiveConversation();
+      showToast("Đã đồng bộ lịch sử từ đám mây.");
+    }
+  } catch { /* Lỗi không đồng bộ */ }
+
+  firebaseSyncEnabled = true;
+  for (const c of appState.conversations) {
+    await firebase.saveConversationToFirestore(c);
+  }
+}
+
+function syncActiveToFirestore() {
+  if (!authUser || !firebaseSyncEnabled) return;
+  const active = getActiveConversation();
+  if (active) firebase.saveConversationToFirestore(active);
+}
+
+function openAuthDialog() {
+  if (authUser) {
+    firebase.signOutUser();
+    showToast("Đã đăng xuất.");
+    return;
+  }
+  dom.authModeLogin.hidden = false;
+  dom.authModeRegister.hidden = true;
+  hideAuthError(dom.authError);
+  hideAuthError(dom.authRegError);
+  dom.authEmail.value = "";
+  dom.authPassword.value = "";
+  dom.authRegEmail.value = "";
+  dom.authRegPassword.value = "";
+  dom.authDialog.showModal();
+}
+
+/* ==========================================================================
    Khu vực trò chuyện
    ========================================================================== */
 
@@ -667,6 +780,14 @@ function sendUserMessage(rawText, { mode = "auto" } = {}) {
   failureByConversation.delete(conversation.id);
   persist();
 
+  // Đồng bộ lên Firestore (nếu đã đăng nhập)
+  if (authUser && firebaseSyncEnabled) {
+    const timer = window.setTimeout(() => {
+      window.clearTimeout(timer);
+      syncActiveToFirestore();
+    }, 2000);
+  }
+
   const effectiveMode = inferMode(content, mode);
   startReplyRequest(conversation, effectiveMode);
   renderHistory();
@@ -749,6 +870,7 @@ function deleteConversation(conversationId) {
     appState.activeId = null;
   }
   persist();
+  if (authUser) firebase.deleteConversationFromFirestore(conversationId);
   renderHistory();
   renderActiveConversation();
   showToast("Đã xóa cuộc trò chuyện.");
@@ -763,6 +885,7 @@ function deleteAllConversations() {
   failureByConversation = new Map();
   appState = { conversations: [], activeId: null };
   storage.clearConversations();
+  if (authUser) firebase.deleteAllConversationsFromFirestore();
   renderHistory();
   renderActiveConversation();
   showToast("Đã xóa toàn bộ lịch sử trò chuyện.");
@@ -928,6 +1051,87 @@ function bindEvents() {
   desktopQuery.addEventListener("change", () => {
     if (desktopQuery.matches && isSidebarOpen()) {
       closeSidebar({ returnFocus: false });
+    }
+  });
+
+  // ========================================================================
+  // Auth events
+  // ========================================================================
+
+  const authTriggers = [dom.sidebarAuthButton, dom.sidebarAuthButton2, dom.authButtonTop].filter(Boolean);
+  authTriggers.forEach((btn) => btn.addEventListener("click", openAuthDialog));
+
+  dom.authGoogleButton.addEventListener("click", async () => {
+    dom.authGoogleButton.disabled = true;
+    dom.authGoogleButton.textContent = "Đang kết nối...";
+    try {
+      const user = await firebase.signInGoogle();
+      await handleSignIn(user);
+    } catch (e) {
+      const msg = authErrorMessage(e);
+      if (msg) showAuthError(dom.authError, msg);
+    } finally {
+      dom.authGoogleButton.disabled = false;
+      dom.authGoogleButton.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-google"></use></svg> Đăng nhập bằng Google';
+    }
+  });
+
+  dom.authEmailForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideAuthError(dom.authError);
+    dom.authLoginButton.disabled = true;
+    dom.authLoginButton.textContent = "Đang đăng nhập...";
+    try {
+      const user = await firebase.signInEmail(dom.authEmail.value.trim(), dom.authPassword.value);
+      await handleSignIn(user);
+    } catch (error) {
+      showAuthError(dom.authError, authErrorMessage(error));
+    } finally {
+      dom.authLoginButton.disabled = false;
+      dom.authLoginButton.textContent = "Đăng nhập";
+    }
+  });
+
+  dom.authRegisterForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideAuthError(dom.authRegError);
+    dom.authRegisterButton.disabled = true;
+    dom.authRegisterButton.textContent = "Đang tạo...";
+    try {
+      const user = await firebase.signUpEmail(dom.authRegEmail.value.trim(), dom.authRegPassword.value);
+      await handleSignIn(user);
+    } catch (error) {
+      showAuthError(dom.authRegError, authErrorMessage(error));
+    } finally {
+      dom.authRegisterButton.disabled = false;
+      dom.authRegisterButton.textContent = "Tạo tài khoản";
+    }
+  });
+
+  dom.authSwitchRegister.addEventListener("click", () => {
+    dom.authModeLogin.hidden = true;
+    dom.authModeRegister.hidden = false;
+    hideAuthError(dom.authError);
+    hideAuthError(dom.authRegError);
+  });
+
+  dom.authSwitchLogin.addEventListener("click", () => {
+    dom.authModeLogin.hidden = false;
+    dom.authModeRegister.hidden = true;
+    hideAuthError(dom.authError);
+    hideAuthError(dom.authRegError);
+  });
+
+  // Auth state persistence
+  firebase.onAuthChange((user) => {
+    if (!user && authUser) {
+      authUser = null;
+      firebaseSyncEnabled = false;
+      updateAuthUI();
+    } else if (user && !authUser) {
+      authUser = user;
+      updateAuthUI();
+      handleSignIn(user);
     }
   });
 }

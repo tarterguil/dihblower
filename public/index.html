@@ -93,6 +93,19 @@
         <path d="M12 4 21 20H3L12 4Z" />
         <path d="M12 10v4M12 17v.2" />
       </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+      </symbol>
+      <symbol id="i-google" viewBox="0 0 24 24">
+        <path d="M21 12.2c0-.8-.1-1.6-.2-2.4H12v4.5h5.1a5.4 5.4 0 0 1-2.3 3.5v2.9h3.8A11.5 11.5 0 0 0 21 12.2" />
+        <path d="M12 21c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.4 1.1-3.9 1.1-3 0-5.6-2-6.5-4.8H1.6v3A11.5 11.5 0 0 0 12 21" />
+        <path d="M5.5 14.6a7 7 0 0 1 0-5.2v-3H1.6a12 12 0 0 0 0 11.2l3.9-3Z" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M3 7l9 6 9-6" />
+      </symbol>
     </svg>
 
     <noscript>
@@ -142,6 +155,10 @@
         </div>
 
         <div class="sidebar-tools">
+          <button class="sidebar-tool sidebar-tool--auth" type="button" id="sidebarAuthButton">
+            <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+            <span id="sidebarAuthLabel">Đăng nhập</span>
+          </button>
           <button class="sidebar-tool" type="button" data-open-mindmap>
             <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
             Mind map
@@ -161,6 +178,12 @@
         </div>
 
         <div class="sidebar-foot">
+          <div class="sidebar-foot">
+            <button class="sidebar-tool sidebar-tool--auth" type="button" id="sidebarAuthButton2">
+              <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+              <span id="sidebarAuthLabel2">Đăng nhập</span>
+            </button>
+          </div>
           <p class="privacy-note">
             <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
             <span>Lưu trên thiết bị này. Không cần đăng nhập, không hỏi tên thật.</span>
@@ -199,7 +222,11 @@
               </p>
             </div>
           </div>
-          <div class="topbar-actions">
+        <div class="topbar-actions">
+            <button class="text-button top-action" type="button" id="authButtonTop">
+              <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+              <span id="authLabelTop">Đăng nhập</span>
+            </button>
             <button class="text-button top-action" type="button" data-open-mindmap>
               <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
               Mind map
@@ -655,6 +682,68 @@
       </div>
       <p class="map-status" id="mapStatus" role="status"></p>
       <div class="sr-only" id="mapTextSummary"></div>
+    </dialog>
+
+    <!-- Đăng nhập -->
+    <dialog class="modal auth-modal" id="authDialog" aria-labelledby="authTitle">
+      <div class="modal-head">
+        <span class="modal-mark-simple" aria-hidden="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+        </span>
+        <button class="icon-button modal-close" type="button" data-close-dialog aria-label="Đóng">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h2 id="authTitle">Đăng nhập</h2>
+        <p class="modal-lead">
+          Đăng nhập để lưu lịch sử trò chuyện lên đám mây và đồng bộ giữa các thiết bị.
+          Bạn vẫn có thể dùng mà không cần đăng nhập.
+        </p>
+
+        <div class="auth-mode" id="authModeLogin">
+          <button class="auth-google" type="button" id="authGoogleButton">
+            <svg class="icon" aria-hidden="true"><use href="#i-google"></use></svg>
+            Đăng nhập bằng Google
+          </button>
+
+          <div class="auth-divider"><span>hoặc</span></div>
+
+          <form id="authEmailForm" autocomplete="on">
+            <label class="auth-field">
+              <span>Email</span>
+              <input type="email" id="authEmail" name="email" placeholder="email@example.com" required autocomplete="email" />
+            </label>
+            <label class="auth-field">
+              <span>Mật khẩu</span>
+              <input type="password" id="authPassword" name="password" placeholder="Mật khẩu" required minlength="6" autocomplete="current-password" />
+            </label>
+            <p class="auth-error" id="authError" role="alert" hidden></p>
+            <div class="auth-actions">
+              <button class="button button--primary" type="submit" id="authLoginButton">Đăng nhập</button>
+              <button class="text-button" type="button" id="authSwitchRegister">Tạo tài khoản mới</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="auth-mode" id="authModeRegister" hidden>
+          <form id="authRegisterForm" autocomplete="on">
+            <label class="auth-field">
+              <span>Email</span>
+              <input type="email" id="authRegEmail" name="email" placeholder="email@example.com" required autocomplete="email" />
+            </label>
+            <label class="auth-field">
+              <span>Mật khẩu (tối thiểu 6 ký tự)</span>
+              <input type="password" id="authRegPassword" name="password" placeholder="Mật khẩu" required minlength="6" autocomplete="new-password" />
+            </label>
+            <p class="auth-error" id="authRegError" role="alert" hidden></p>
+            <div class="auth-actions">
+              <button class="button button--primary" type="submit" id="authRegisterButton">Tạo tài khoản</button>
+              <button class="text-button" type="button" id="authSwitchLogin">Đã có tài khoản? Đăng nhập</button>
+            </div>
+          </form>
+        </div>
+      </div>
     </dialog>
 
     <!-- Hộp xác nhận -->
