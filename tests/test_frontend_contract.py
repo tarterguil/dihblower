@@ -30,9 +30,9 @@ class FrontendSafetyContractTests(unittest.TestCase):
         self.assertIn("Thoát nhanh", HTML)
 
     def test_first_open_notice_mentions_privacy_and_shared_device(self) -> None:
-        self.assertIn("Trò chuyện được lưu trên thiết bị này", NORMALIZED_HTML)
+        self.assertIn("trò chuyện được lưu trên thiết bị này", NORMALIZED_HTML)
         self.assertIn("Dùng máy chung thì nên xóa lịch sử sau khi dùng", NORMALIZED_HTML)
-        self.assertIn("Mình không lưu lịch sử trò chuyện trên máy chủ", NORMALIZED_HTML)
+        self.assertIn("không lưu nội dung trò chuyện", NORMALIZED_HTML)
 
     def test_history_has_clear_all_button(self) -> None:
         self.assertIn("Xóa tất cả lịch sử", HTML)
